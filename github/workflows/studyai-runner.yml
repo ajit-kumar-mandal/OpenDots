@@ -1,0 +1,22 @@
+# Study AI agent computer. It starts only from your Study AI account and stops by itself when idle.
+name: Study AI Runner
+on:
+  workflow_dispatch:
+    inputs:
+      box:
+        description: Study AI session
+        required: true
+permissions:
+  id-token: write
+jobs:
+  computer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Study AI agent computer
+        env:
+          STUDYAI_BOX: ${{ inputs.box }}
+          STUDYAI_API: https://nzvaekedfdsmgaoauyyf.supabase.co/functions/v1/cowork
+        run: |
+          curl -fsSL "$STUDYAI_API?gha=bridge" -o "$RUNNER_TEMP/bridge.py"
+          python3 "$RUNNER_TEMP/bridge.py"
